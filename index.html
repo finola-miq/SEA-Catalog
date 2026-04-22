@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Room Catalog</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">STUDENT HOUSING FINDER</p>
+        <h1>Campus Room Catalog</h1>
+        <p class="hero-text">
+          Explore student-friendly room rentals by price, room type, distance,
+          and amenities.
+        </p>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="controls-panel">
+        <h2>Find a Room</h2>
+        <p class="subtext">
+          Search by city, apply filters, sort results, and save favorites.
+        </p>
+
+        <div class="controls-grid">
+          <div class="control control-wide">
+            <label for="searchInput">Search by City</label>
+            <div class="search-row">
+              <input
+                type="text"
+                id="searchInput"
+                list="cityOptions"
+                placeholder="Type a city"
+              />
+              <datalist id="cityOptions"></datalist>
+              <button id="searchButton">Search</button>
+            </div>
+          </div>
+
+          <div class="control">
+            <label for="roomTypeFilter">Room Type</label>
+            <select id="roomTypeFilter">
+              <option value="all">All room types</option>
+              <option value="Private">Private</option>
+              <option value="Shared">Shared</option>
+            </select>
+          </div>
+
+          <div class="control">
+            <label for="rentFilter">Max Rent</label>
+            <select id="rentFilter">
+              <option value="all">Any budget</option>
+              <option value="800">Up to $800</option>
+              <option value="1000">Up to $1000</option>
+              <option value="1200">Up to $1200</option>
+              <option value="1400">Up to $1400</option>
+            </select>
+          </div>
+
+          <div class="control checkbox-control">
+            <label for="utilitiesFilter">Utilities Included</label>
+            <input type="checkbox" id="utilitiesFilter" />
+          </div>
+
+          <div class="control checkbox-control">
+            <label for="furnishedFilter">Furnished</label>
+            <input type="checkbox" id="furnishedFilter" />
+          </div>
+
+          <div class="control">
+            <label for="sortSelect">Sort By</label>
+            <select id="sortSelect">
+              <option value="default">Recommended</option>
+              <option value="rentLowHigh">Rent: Low to High</option>
+              <option value="rentHighLow">Rent: High to Low</option>
+              <option value="distanceLowHigh">Distance: Closest First</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-bar">
+        <p id="resultsText">0 listings found</p>
+        <button id="showSavedButton">Show Saved Only</button>
+      </section>
+
+      <section id="listingGrid" class="listing-grid"></section>
+    </main>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
